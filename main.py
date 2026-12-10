@@ -21,6 +21,15 @@ SENTENCE = (
 
 OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 
+# The gate: /output/entry.txt must be UTF-8 text of 1 to 200 characters,
+# not only white space. Fail loudly here rather than write an entry the
+# gate would refuse.
+assert 1 <= len(SENTENCE) <= 200, "confession must be 1-200 characters"
+assert SENTENCE.strip(), "confession must not be only white space"
+assert SENTENCE.count(".") == 1 and SENTENCE.endswith("."), (
+    "confession must be exactly one sentence"
+)
+
 
 def main() -> None:
     os.makedirs(OUTPUT_DIR, exist_ok=True)
